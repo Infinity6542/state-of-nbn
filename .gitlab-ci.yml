@@ -46,15 +46,15 @@ generate:
 
 build:
   stage: build
-  tags:
-    - saas-windows-medium-amd64
+  image: julia:1.12.6
 script:
     - julia --project=app -e 'using Pkg; Pkg.instantiate()'
     - julia --project=app -e 'using PackageCompiler; create_app("app", "appCompiled")'
-    - Compress-Archive -Path appCompiled -DestinationPath appCompiled.zip -Force
-artifacts:
+    - tar -czf appCompiled.tar.gz appCompiled
+  artifacts:
     paths:
-      - appCompiled.zip
+      - appCompiled.tar.gz
+      - outputs/output1.png
 
 release:
   stage: release
@@ -69,7 +69,7 @@ release:
   script:
     - |
       if [ -z "$RELEASE_TAG" ]; then echo "No new release"; exit 0; fi
-      LINKS="[{\"name\":\"Dashboard\",\"url\":\"${CI_PROJECT_URL}/-/jobs/${GE_JOB_ID}/artifacts/file/outputs/output1.png\",\"link_type\":\"image\"},{\"name\":\"Compiled Binary\",\"url\":\"${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_REF_NAME}/raw/appCompiled.zip?job=build\",\"link_type\":\"package\"}]"
+      LINKS="[{\"name\":\"Dashboard\",\"url\":\"${CI_PROJECT_URL}/-/jobs/${GE_JOB_ID}/artifacts/file/outputs/output1.png\",\"link_type\":\"image\"},{\"name\":\"Compiled Binary\",\"url\":\"${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_REF_NAME}/raw/appCompiled.tar.gz?job=build\",\"link_type\":\"package\"}]"
       glab release create "$RELEASE_TAG" \
         --name "$RELEASE_VERSION" \
         --assets-links "$LINKS"
