@@ -51,11 +51,6 @@ build:
   needs: []
   tags:
     - saas-windows-medium-amd64
-  before_script:
-    - winget install --name Julia --id 9NJNWW8PVKMN -e -s msstore --accept-package-agreements --accept-source-agreements --silent
-    - juliaup add 1.12.6
-    - juliaup default 1.12.6
-    - julia --version
   script:
     - julia --project=app -e 'using Pkg; Pkg.instantiate()'
     - julia --project=app -e 'using PackageCompiler; create_app("app", "appCompiled")'
