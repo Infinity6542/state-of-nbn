@@ -48,11 +48,11 @@ build:
   stage: build
   tags:
     - saas-windows-medium-amd64
-  script:
+script:
     - julia --project=app -e 'using Pkg; Pkg.instantiate()'
     - julia --project=app -e 'using PackageCompiler; create_app("app", "appCompiled")'
     - Compress-Archive -Path appCompiled -DestinationPath appCompiled.zip -Force
-  artifacts:
+artifacts:
     paths:
       - appCompiled.zip
 
