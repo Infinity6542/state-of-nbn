@@ -23,11 +23,9 @@ cache:
 
 sast:
   stage: test
-  needs: []
 
 secret_detection:
   stage: test
-  needs: []
 
 generate:
   stage: generate
@@ -48,7 +46,6 @@ generate:
 
 build:
   stage: build
-  needs: []
   tags:
     - saas-windows-medium-amd64
   script:
