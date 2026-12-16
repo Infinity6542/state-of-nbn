@@ -3,4 +3,3 @@ outputs/*
 .wakatime-project
 *.png
 release.env
-appCompiled

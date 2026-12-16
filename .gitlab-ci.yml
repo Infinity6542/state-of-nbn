@@ -2,7 +2,6 @@ stages:
   - test
   - generate
   - release
-  - build
 
 include:
   - template: Security/SAST.gitlab-ci.yml
@@ -44,18 +43,6 @@ generate:
     reports:
       dotenv: release.env
 
-build:
-  stage: build
-  image: julia:1.12.6
-script:
-    - julia --project=app -e 'using Pkg; Pkg.instantiate()'
-    - julia --project=app -e 'using PackageCompiler; create_app("app", "appCompiled")'
-    - tar -czf appCompiled.tar.gz appCompiled
-  artifacts:
-    paths:
-      - appCompiled.tar.gz
-      - outputs/output1.png
-
 release:
   stage: release
   image: registry.gitlab.com/gitlab-org/cli:latest
@@ -64,12 +51,9 @@ release:
   needs:
     - job: generate
       artifacts: true
-    - job: build
-      artifacts: true
   script:
     - |
       if [ -z "$RELEASE_TAG" ]; then echo "No new release"; exit 0; fi
-      LINKS="[{\"name\":\"Dashboard\",\"url\":\"${CI_PROJECT_URL}/-/jobs/${GE_JOB_ID}/artifacts/file/outputs/output1.png\",\"link_type\":\"image\"},{\"name\":\"Compiled Binary\",\"url\":\"${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_REF_NAME}/raw/appCompiled.tar.gz?job=build\",\"link_type\":\"package\"}]"
       glab release create "$RELEASE_TAG" \
         --name "$RELEASE_VERSION" \
-        --assets-links "$LINKS"
+        --assets-links "[{\"name\":\"Dashboard\",\"url\":\"${CI_PROJECT_URL}/-/jobs/${GE_JOB_ID}/artifacts/file/outputs/output1.png\"}]"
