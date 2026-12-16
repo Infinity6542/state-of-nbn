@@ -1,8 +1,8 @@
 stages:
   - test
   - generate
-  - build
   - release
+  - build
 
 include:
   - template: Security/SAST.gitlab-ci.yml
