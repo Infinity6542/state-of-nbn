@@ -52,13 +52,8 @@ build:
   tags:
     - saas-windows-medium-amd64
   before_script:
-    - |
-      $ProgressPreference = 'SilentlyContinue'
-      $version = "1.12.6"
-      $url = "https://julialang-s3.julialang.org/bin/winnt/x64/1.12/julia-$version-win64.zip"
-      $zip = "$env:TEMP\julia-$version-win64.zip"
-      Invoke-WebRequest -Uri $url -OutFile $zip
-      Expand-Archive -Path $zip -DestinationPath $env:TEMP -Force
+    - Add-AppxPackage -AppInstallerFile https://install.julialang.org/Julia.appinstaller
+    - $env:PATH = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:USERPROFILE\.juliaup\bin;$env:PATH"
     - juliaup add 1.12.6
     - juliaup default 1.12.6
     - julia --version
