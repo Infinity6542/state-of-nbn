@@ -52,8 +52,7 @@ build:
   tags:
     - saas-windows-medium-amd64
   before_script:
-    - Add-AppxPackage -AppInstallerFile https://install.julialang.org/Julia.appinstaller
-    - $env:PATH = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:USERPROFILE\.juliaup\bin;$env:PATH"
+    - winget install --name Julia --id 9NJNWW8PVKMN -e -s msstore --accept-package-agreements --accept-source-agreements --silent
     - juliaup add 1.12.6
     - juliaup default 1.12.6
     - julia --version
