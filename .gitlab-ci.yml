@@ -59,7 +59,8 @@ build:
       $zip = "$env:TEMP\julia-$version-win64.zip"
       Invoke-WebRequest -Uri $url -OutFile $zip
       Expand-Archive -Path $zip -DestinationPath $env:TEMP -Force
-    - $env:PATH = "$env:TEMP\julia-1.12.6\bin;$env:PATH"
+    - juliaup add 1.12.6
+    - juliaup default 1.12.6
     - julia --version
   script:
     - julia --project=app -e 'using Pkg; Pkg.instantiate()'
