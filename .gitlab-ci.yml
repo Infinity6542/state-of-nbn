@@ -70,14 +70,11 @@ build:
       $zip = "$env:TEMP\julia-$version-win64.zip"
       Invoke-WebRequest -Uri $url -OutFile $zip
       Expand-Archive -Path $zip -DestinationPath $env:TEMP -Force
-      $dll = "C:\GitLab-Runner\builds\Infinity6542\state-of-the-nbn\.julia-win\artifacts\3030cce379aaa10f49f587b943c9eae329fcbeea\bin\avdevice-63.dll"
-      Test-Path $dll
-      Get-ChildItem (Split-Path $dll)
     - $env:PATH = "$env:TEMP\julia-1.12.6\bin;$env:PATH"
     - julia --version
   script:
     - julia --project=app -e 'using Pkg; Pkg.instantiate()'
-    - julia --project=app -e "using PackageCompiler; create_app(\"app\", \"appCompiled\")"
+    - julia --project=app -e 'using PackageCompiler; create_app("app", "appCompiled")'
     - Compress-Archive -Path appCompiled -DestinationPath appCompiled.zip -Force
   artifacts:
     paths:
