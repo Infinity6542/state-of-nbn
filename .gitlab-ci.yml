@@ -16,7 +16,7 @@ cache:
   key:
     files:
       - Manifest.toml
-    prefix: julia
+    prefix: julia-linux
   paths:
     - .julia/
   when: always
@@ -38,6 +38,7 @@ generate:
     - julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
   script:
     - julia --project=. src/main.jl
+    - echo "GE_JOB_ID=$CI_JOB_ID" >> release.env
   artifacts:
     name: "nbn-report"
     when: always
@@ -51,6 +52,16 @@ build:
   needs: []
   tags:
     - saas-windows-medium-amd64
+  variables:
+    JULIA_DEPOT_PATH: "$CI_PROJECT_DIR\\.julia-win"
+  cache:
+    key:
+      files:
+        - app/Manifest.toml
+      prefix: julia-win
+    paths:
+      - .julia-win/
+    when: always
   before_script:
     - |
       $ProgressPreference = 'SilentlyContinue'
